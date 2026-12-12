@@ -12,7 +12,6 @@
  *        outside_temp: sensor.outdoor_meter_temperature
  *        schedule_name: Weekday
  *        grid_options:
- *          rows: 1
  *          columns: 26
  *        zones:
  *          - { name: Living R, climate: climate.living_r,    damper: cover.living_r_damper,    control: damper }
@@ -23,11 +22,14 @@
  *
  *   grid_options (a sections-view property, not a card option) spans the card
  *   across a full-width dashboard row so the landscape layout isn't cropped.
+ *   Don't pin `rows` - this card is much taller than one grid row, and a fixed
+ *   `rows: 1` makes the sections view reserve too little height for it, so
+ *   the next card/section overlaps it instead of clearing space underneath.
  *
  * No build step, no dependencies (uses HA's built-in <ha-icon>).
  */
 
-const VERSION = "1.0.5";
+const VERSION = "1.0.6";
 
 /* ---------- helpers ---------- */
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
@@ -100,7 +102,7 @@ class AirTouchPanel extends HTMLElement {
       outside_temp: "sensor.outdoor_meter_temperature",
       schedule_name: "Weekday",
       last_mode_helper: "input_select.airtouch_ac_last_mode",
-      grid_options: { rows: 1, columns: 26 },
+      grid_options: { columns: 26 },
       zones: [
         { name: "Living R", climate: "climate.living_r", damper: "cover.living_r_damper", control: "damper" },
         { name: "Living I", climate: "climate.living_i", damper: "cover.living_i_damper", control: "damper" },

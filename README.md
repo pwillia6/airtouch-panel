@@ -43,7 +43,6 @@ outside_temp: sensor.outdoor_meter_temperature
 schedule_name: Weekday
 last_mode_helper: input_select.airtouch_ac_last_mode
 grid_options:
-  rows: 1
   columns: 26
 zones:
   - { name: Living R, climate: climate.living_r,    damper: cover.living_r_damper,    control: damper }
@@ -55,7 +54,10 @@ zones:
 
 `grid_options` (a Home Assistant sections-view property, not a card option)
 makes the card span a full-width row on the dashboard grid so the landscape
-layout isn't cropped.
+layout isn't cropped. Don't pin `rows` - this card is taller than one grid
+row, and fixing `rows` too low makes the sections view reserve too little
+height for it, so whatever comes after it on the page overlaps it instead of
+clearing space underneath.
 
 ### Options
 
